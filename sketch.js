@@ -7,10 +7,10 @@ const { drawWindow, drawStack, drawScore, drawGameOver } = require("./draw");
 const running = () => !r.WindowShouldClose();
 
 const setup = () => {
-  const window = { width: 800, height: 800, title: "Perfect Stack", FPS: 1 };
+  const window = { width: 600, height: 600, title: "Perfect Stack", FPS: 60 };
   drawWindow(window);
 
-  const brickInitWidth = 250;
+  const brickInitWidth = window.width / 4;
   const brickX = window.width / 2 - brickInitWidth / 2;
 
   const stack = [
@@ -51,7 +51,7 @@ const draw = (world) => {
 
   drawStack(stack);
   drawGameOver(isGameOver, window);
-  drawScore(score);
+  drawScore(score, window);
 
   r.EndDrawing();
 };

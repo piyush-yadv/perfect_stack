@@ -15,8 +15,10 @@ const drawStack = (stack) => {
   stack.forEach((brick) => drawBrick(brick));
 };
 
-const drawScore = (score) => {
-  r.DrawText(`Score : ${score}`, 50, 50, 25, r.WHITE);
+const drawScore = (score, { width, height }) => {
+  const x = width / 30;
+  const y = height / 30;
+  r.DrawText(`Score : ${score}`, x, y, 25, r.WHITE);
 };
 
 const drawGameOver = (isGameOver, { width, height }) => {
