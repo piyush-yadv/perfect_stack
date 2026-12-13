@@ -1,24 +1,33 @@
-const chopBrick = (movingStack, previousStack) => {
-  const previousStackLeftEdge = previousStack.x;
-  const previousStackRightEdge = previousStack.x + previousStack.width;
+const chopBrick = (current, base) => {
+  const baseLeftEdge = base.x;
+  const baseRightEdge = base.x + base.width;
 
-  const currentStackLeftEdge = movingStack.x;
-  const currentStackRightEdge = movingStack.x + movingStack.width;
+  const currentLeftEdge = current.x;
+  const currentRightEdge = current.x + current.width;
 
-  if (currentStackLeftEdge < previousStackLeftEdge) {
-    const x = previousStackLeftEdge;
-    const width = currentStackRightEdge - previousStackLeftEdge;
-    return { ...movingStack, x, width };
+  if (currentLeftEdge < baseLeftEdge) {
+    const x = baseLeftEdge;
+    const width = currentRightEdge - baseLeftEdge;
+    const choppedWidth = current.width - width;
+
+    const brickForStack = { ...current, x, width };
+    const choppedPart = { ...current, width: choppedWidth, direction: "left" };
+
+    return [brickForStack, choppedPart];
   }
 
-  if (currentStackRightEdge > previousStackRightEdge) {
-    const width = previousStackRightEdge - currentStackLeftEdge;
-    return { ...movingStack, width };
+  if (currentRightEdge > baseRightEdge) {
+    const x = baseRightEdge;
+    const choppedWidth = baseRightEdge - currentLeftEdge;
+    const width = current.width - choppedWidth;
+
+    const brickForStack = { ...current, width: choppedWidth };
+    const choppedPart = { ...current, x, width, direction: "right" };
+
+    return [brickForStack, choppedPart];
   }
 
-  return { ...movingStack };
+  return [current, {}];
 };
 
-module.exports = {
-  chopBrick,
-};
+module.exports = { chopBrick };

@@ -1,18 +1,16 @@
 const r = require("raylib");
 
-const drawWindow = ({ width, height, title, FPS }) => {
-  r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(width, height, title);
-  r.SetTargetFPS(FPS);
-};
-
-const drawBrick = (brick) => {
-  r.DrawRectangleRec(brick, brick.color);
-  r.DrawRectangleLinesEx(brick, 0.5, r.WHITE);
-};
-
 const drawStack = (stack) => {
-  stack.forEach((brick) => drawBrick(brick));
+  stack.forEach((brick) => {
+    r.DrawRectangleRec(brick, brick.color);
+    r.DrawRectangleLinesEx(brick, 0.5, r.WHITE);
+  });
+};
+
+const drawfallingBricks = (bricks) => {
+  bricks.forEach(({ rec, center, rotation, color }) =>
+    r.DrawRectanglePro(rec, center, rotation, color),
+  );
 };
 
 const drawScore = (score, { width, height }) => {
@@ -30,4 +28,18 @@ const drawGameOver = (isGameOver, { width, height }) => {
   }
 };
 
-module.exports = { drawWindow, drawStack, drawScore, drawGameOver };
+const draw = (world) => {
+  const { window, stack, fallingBricks, isGameOver, score } = world;
+
+  r.BeginDrawing();
+  r.ClearBackground(r.BLACK);
+
+  drawStack(stack);
+  drawfallingBricks(fallingBricks);
+  drawGameOver(isGameOver, window);
+  drawScore(score, window);
+
+  r.EndDrawing();
+};
+
+module.exports = { draw };

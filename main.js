@@ -1,4 +1,6 @@
-const { running, setup, update, draw, teardown } = require("./sketch");
+const { running, setup, teardown } = require("./configs");
+const { update } = require("./update");
+const { draw } = require("./draw");
 
 const loop = (world) => {
   while (running()) {
