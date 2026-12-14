@@ -11,7 +11,7 @@ const chopBrick = (current, base) => {
     const choppedWidth = current.width - width;
 
     const brickForStack = { ...current, x, width };
-    const choppedPart = { ...current, width: choppedWidth, direction: "left" };
+    const choppedPart = { ...current, width: choppedWidth, direction: -1 };
 
     return [brickForStack, choppedPart];
   }
@@ -22,7 +22,7 @@ const chopBrick = (current, base) => {
     const width = current.width - choppedWidth;
 
     const brickForStack = { ...current, width: choppedWidth };
-    const choppedPart = { ...current, x, width, direction: "right" };
+    const choppedPart = { ...current, x, width, direction: +1 };
 
     return [brickForStack, choppedPart];
   }

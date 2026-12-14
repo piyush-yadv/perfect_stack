@@ -1,6 +1,6 @@
 const assert = require("node:assert");
 const { describe, it } = require("node:test");
-const { chopBrick } = require("./chop");
+const { chopBrick } = require("../src/chop");
 
 describe("Chop Brick", () => {
   it("should chop left edge if left edge is out of bounds", () => {
@@ -8,7 +8,7 @@ describe("Chop Brick", () => {
       chopBrick({ x: 120, width: 100 }, { x: 150, width: 100 }),
       [
         { x: 150, width: 70 },
-        { x: 120, width: 30, direction: "left" },
+        { x: 120, width: 30, direction: -1 },
       ],
     );
   });
@@ -17,7 +17,7 @@ describe("Chop Brick", () => {
       chopBrick({ x: 170, width: 100 }, { x: 150, width: 100 }),
       [
         { x: 170, width: 80 },
-        { x: 250, width: 20, direction: "right" },
+        { x: 250, width: 20, direction: 1 },
       ],
     );
   });
